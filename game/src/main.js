@@ -67,6 +67,7 @@ function runGame() {
 
   function startGame() {
     audio.unlock();
+    audio.startMusic();
     world.reset();
     accumulator = 0;
     screen = SCREEN_PLAY;
@@ -75,6 +76,7 @@ function runGame() {
 
   function endGame() {
     screen = SCREEN_OVER;
+    audio.stopMusic();
     audio.gameOver();
     if (world.state.score > best) {
       best = world.state.score;
@@ -92,9 +94,11 @@ function runGame() {
     if (actions & ACTION_CONFIRM && (screen === SCREEN_TITLE || screen === SCREEN_OVER)) startGame();
     else if (actions & ACTION_PAUSE && screen === SCREEN_PLAY) {
       screen = SCREEN_PAUSED;
+      audio.stopMusic();
       announce('Paused.');
     } else if (actions & (ACTION_PAUSE | ACTION_CONFIRM) && screen === SCREEN_PAUSED) {
       screen = SCREEN_PLAY;
+      audio.startMusic();
       announce('Playing.');
     }
   }
@@ -139,6 +143,7 @@ function runGame() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && screen === SCREEN_PLAY) {
       screen = SCREEN_PAUSED;
+      audio.stopMusic();
       announce('Paused.');
     }
   });
